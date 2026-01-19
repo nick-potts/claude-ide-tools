@@ -62,17 +62,21 @@ object StatusHandler {
             "TypeScript" to LanguageDetector.isLanguageSupported(SupportedLanguage.TYPESCRIPT),
             "Python" to LanguageDetector.isLanguageSupported(SupportedLanguage.PYTHON),
             "Go" to LanguageDetector.isLanguageSupported(SupportedLanguage.GO),
-            "Rust" to LanguageDetector.isLanguageSupported(SupportedLanguage.RUST)
+            "Rust" to LanguageDetector.isLanguageSupported(SupportedLanguage.RUST),
+            "PHP" to LanguageDetector.isLanguageSupported(SupportedLanguage.PHP)
         )
 
         // Report which tools are actually implemented (not stubs)
-        // - move: Java always, Kotlin if plugin available
+        // - move: Java always, Kotlin if plugin available, PHP if plugin available
         // - extract_method: Java only (others require editor context)
         val implementedTools = buildMap {
-            // Move is implemented for Java and Kotlin
+            // Move is implemented for Java, Kotlin, and PHP
             val moveLanguages = mutableListOf("Java")
             if (languagePlugins["Kotlin"] == true) {
                 moveLanguages.add("Kotlin")
+            }
+            if (languagePlugins["PHP"] == true) {
+                moveLanguages.add("PHP")
             }
             put("move", moveLanguages.toList())
 

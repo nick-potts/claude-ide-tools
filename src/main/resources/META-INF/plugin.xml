@@ -26,6 +26,7 @@
     <depends optional="true" config-file="plugin-python.xml">com.intellij.modules.python</depends>
     <depends optional="true" config-file="plugin-go.xml">org.jetbrains.plugins.go</depends>
     <depends optional="true" config-file="plugin-rust.xml">org.rust.lang</depends>
+    <depends optional="true" config-file="plugin-php.xml">com.jetbrains.php</depends>
 
     <applicationListeners>
         <listener

@@ -107,12 +107,12 @@ Examples of IDE-specific tool names:
 
 The following table shows which refactoring operations are fully implemented for each language:
 
-| Operation | Java | Kotlin | JS/TS | Python | Go | Rust |
-|-----------|:----:|:------:|:-----:|:------:|:--:|:----:|
-| **rename** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **find_usages** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **move** | ✅ | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
-| **extract_method** | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Operation | Java | Kotlin | PHP | JS/TS | Python | Go | Rust |
+|-----------|:----:|:------:|:---:|:-----:|:------:|:--:|:----:|
+| **rename** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **find_usages** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **move** | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| **extract_method** | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 **Legend:**
 - ✅ Fully implemented - works programmatically via MCP
@@ -125,6 +125,7 @@ The following table shows which refactoring operations are fully implemented for
 **move** is fully implemented for:
 - **Java**: Uses `MoveClassesOrPackagesProcessor` to move classes between packages
 - **Kotlin**: Uses `MoveFilesOrDirectoriesProcessor` to move files, automatically updating package declarations and imports
+- **PHP**: Uses `PhpMoveClassProcessor` to move classes between namespaces, resolving target directories via PSR-4 autoloading configuration
 
 **extract_method** is fully implemented for:
 - **Java**: Uses `ExtractMethodProcessor` which supports headless operation
@@ -333,6 +334,7 @@ The built plugin will be at `build/distributions/claude-ide-tools-*.zip`
 │   │   └── languages/                   # Language-specific handlers
 │   │       ├── KotlinMoveHandler.kt
 │   │       ├── JavaScriptMoveHandler.kt
+│   │       ├── PhpMoveHandler.kt
 │   │       └── ...
 │   ├── services/
 │   │   ├── PsiLocatorService.kt         # PSI element lookup

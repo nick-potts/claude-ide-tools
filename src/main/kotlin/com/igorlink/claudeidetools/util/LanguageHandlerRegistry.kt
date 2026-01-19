@@ -107,7 +107,8 @@ object LanguageHandlerRegistry {
         SupportedLanguage.TYPESCRIPT to "JavaScript plugin is not available. Use WebStorm or install JavaScript plugin.",
         SupportedLanguage.PYTHON to "Python plugin is not available. Use PyCharm or install Python plugin.",
         SupportedLanguage.GO to "Go plugin is not available. Use GoLand or install Go plugin.",
-        SupportedLanguage.RUST to "Rust plugin is not available. Install intellij-rust plugin."
+        SupportedLanguage.RUST to "Rust plugin is not available. Install intellij-rust plugin.",
+        SupportedLanguage.PHP to "PHP plugin is not available. Use PhpStorm or install PHP plugin."
     )
 
     /**
@@ -135,7 +136,8 @@ object LanguageHandlerRegistry {
         SupportedLanguage.TYPESCRIPT to MoveHandlerEntry(JavaScriptMoveHandlerAdapter),
         SupportedLanguage.PYTHON to MoveHandlerEntry(PythonMoveHandlerAdapter),
         SupportedLanguage.GO to MoveHandlerEntry(GoMoveHandlerAdapter),
-        SupportedLanguage.RUST to MoveHandlerEntry(RustMoveHandlerAdapter)
+        SupportedLanguage.RUST to MoveHandlerEntry(RustMoveHandlerAdapter),
+        SupportedLanguage.PHP to MoveHandlerEntry(PhpMoveHandlerAdapter)
     )
 
     /**
@@ -149,7 +151,8 @@ object LanguageHandlerRegistry {
         SupportedLanguage.TYPESCRIPT to ExtractMethodHandlerEntry(JavaScriptExtractMethodHandlerAdapter),
         SupportedLanguage.PYTHON to ExtractMethodHandlerEntry(PythonExtractMethodHandlerAdapter),
         SupportedLanguage.GO to ExtractMethodHandlerEntry(GoExtractMethodHandlerAdapter),
-        SupportedLanguage.RUST to ExtractMethodHandlerEntry(RustExtractMethodHandlerAdapter)
+        SupportedLanguage.RUST to ExtractMethodHandlerEntry(RustExtractMethodHandlerAdapter),
+        SupportedLanguage.PHP to ExtractMethodHandlerEntry(PhpExtractMethodHandlerAdapter)
     )
 
     /**
@@ -495,5 +498,31 @@ object LanguageHandlerRegistry {
             psiFile: PsiFile,
             request: ExtractMethodRequest
         ): RefactoringResponse = RustExtractMethodHandler.extractFromFile(project, psiFile, request)
+    }
+
+    /**
+     * Adapter for PhpMoveHandler to implement MoveHandlerContract.
+     */
+    private object PhpMoveHandlerAdapter : MoveHandlerContract {
+        override fun isAvailable(): Boolean = PhpMoveHandler.isAvailable()
+        override fun move(
+            project: Project,
+            element: PsiElement,
+            targetPackage: String,
+            searchInComments: Boolean,
+            searchInNonJavaFiles: Boolean
+        ): RefactoringResponse = PhpMoveHandler.move(project, element, targetPackage, searchInComments, searchInNonJavaFiles)
+    }
+
+    /**
+     * Adapter for PhpExtractMethodHandler to implement ExtractMethodHandlerContract.
+     */
+    private object PhpExtractMethodHandlerAdapter : ExtractMethodHandlerContract {
+        override fun isAvailable(): Boolean = PhpExtractMethodHandler.isAvailable()
+        override fun extractFromFile(
+            project: Project,
+            psiFile: PsiFile,
+            request: ExtractMethodRequest
+        ): RefactoringResponse = PhpExtractMethodHandler.extractFromFile(project, psiFile, request)
     }
 }

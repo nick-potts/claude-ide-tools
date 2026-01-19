@@ -32,6 +32,9 @@ enum class SupportedLanguage {
     /** Rust language - requires intellij-rust plugin (included in RustRover). */
     RUST,
 
+    /** PHP language - requires PHP plugin (included in PhpStorm). */
+    PHP,
+
     /** Unknown or unsupported language. */
     UNKNOWN
 }
@@ -66,6 +69,7 @@ object LanguageDetector {
     private const val LANG_PYTHON = "Python"
     private const val LANG_GO = "go"
     private const val LANG_RUST = "Rust"
+    private const val LANG_PHP = "PHP"
 
     /**
      * Detects the programming language of a PSI file.
@@ -94,6 +98,7 @@ object LanguageDetector {
             languageId == LANG_PYTHON -> SupportedLanguage.PYTHON
             languageId == LANG_GO -> SupportedLanguage.GO
             languageId == LANG_RUST -> SupportedLanguage.RUST
+            languageId == LANG_PHP -> SupportedLanguage.PHP
             else -> {
                 // Fallback to extension-based detection
                 detectByExtension(fileExtension)
@@ -119,6 +124,7 @@ object LanguageDetector {
             "py", "pyw", "pyi" -> SupportedLanguage.PYTHON
             "go" -> SupportedLanguage.GO
             "rs" -> SupportedLanguage.RUST
+            "php", "phtml", "php3", "php4", "php5", "php7", "phps" -> SupportedLanguage.PHP
             else -> SupportedLanguage.UNKNOWN
         }
     }
@@ -154,6 +160,7 @@ object LanguageDetector {
             SupportedLanguage.PYTHON -> "Python"
             SupportedLanguage.GO -> "Go"
             SupportedLanguage.RUST -> "Rust"
+            SupportedLanguage.PHP -> "PHP"
             SupportedLanguage.UNKNOWN -> "Unknown"
         }
     }

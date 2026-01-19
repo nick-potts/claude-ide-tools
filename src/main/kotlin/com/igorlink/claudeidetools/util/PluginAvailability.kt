@@ -83,7 +83,8 @@ object PluginAvailability {
         SupportedLanguage.TYPESCRIPT to "com.intellij.lang.javascript.psi.JSFile",
         SupportedLanguage.PYTHON to "com.jetbrains.python.psi.PyFile",
         SupportedLanguage.GO to "com.goide.psi.GoFile",
-        SupportedLanguage.RUST to "org.rust.lang.core.psi.RsFile"
+        SupportedLanguage.RUST to "org.rust.lang.core.psi.RsFile",
+        SupportedLanguage.PHP to "com.jetbrains.php.lang.psi.PhpFile"
     )
 
     /**

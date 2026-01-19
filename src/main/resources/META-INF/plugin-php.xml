@@ -1,0 +1,4 @@
+<idea-plugin>
+    <!-- PHP language support extensions -->
+    <!-- Services and handlers for PHP refactoring are loaded when PHP plugin is available -->
+</idea-plugin>
